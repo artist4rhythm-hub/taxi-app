@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 관제탑 통계 자리 (2026-12-03): 접속 통계를 관리자 대시보드(새로 고침 아래)로 옮김(관제탑 주인에게만), 떠 있는 단추 숨김(data-menu) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -1889,6 +1890,11 @@
   .font-pick button small { font-family: 'Noto Sans KR', sans-serif; font-size: .75rem; color: var(--text-dim); }
   .font-pick button.on { border-color: var(--accent); background: var(--warn-soft); }
 </style>
+<style id="hc-menu-css">/* 관제탑 접속 통계 자리 (2026-12-03): 관제탑 주인에게만 보임 · 인쇄 때 숨김 · 글자 줄바꿈 안 함 */
+html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!important}
+[data-hc-menu]{white-space:nowrap}
+@media print{[data-hc-menu],.hc-only{display:none!important}}
+</style>
 </head>
 <body>
 <!-- 황금기사 로고 (투구 + TAXI 깃대) -->
@@ -2833,6 +2839,7 @@
       </div>
       <div id="admBoard"><div class="adm-empty">불러오는 중...</div></div>
       <button class="settings-btn secondary" style="width:100%;margin-bottom:18px;font-size:1rem" onclick="loadAdminBoard()">↻ 새로 고침</button>
+      <button class="settings-btn secondary" type="button" data-hc-menu style="width:100%;margin-bottom:18px;font-size:1rem">📊 접속 통계</button>
 
       <div class="section-title">📢 공지 관리</div>
       <div class="adm-form" style="margin-bottom:10px">
@@ -7799,6 +7806,6 @@ window.deleteEntry = deleteEntry;
     });
   }
 </script>
-<script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="taxi-app" defer></script>
+<script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="taxi-app" data-menu defer></script>
 </body>
 </html>
